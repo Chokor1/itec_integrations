@@ -32,8 +32,6 @@ app_license = "MIT"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
-# Pricing Rule Apply On "Item Group and Brand": both tables required on the form.
-doctype_js = {"Pricing Rule": "public/js/pricing_rule.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -60,9 +58,6 @@ doctype_js = {"Pricing Rule": "public/js/pricing_rule.js"}
 
 # before_install = "itec_integrations.install.before_install"
 # after_install = "itec_integrations.install.after_install"
-
-# Adds the "Item Group and Brand" Apply On option to Pricing Rule (Property Setters).
-after_migrate = ["itec_integrations.pricing_rule_item_group_and_brand.setup_property_setters"]
 
 # Uninstallation
 # ------------
@@ -95,11 +90,6 @@ after_migrate = ["itec_integrations.pricing_rule_item_group_and_brand.setup_prop
 # override_doctype_class = {
 #	"ToDo": "custom_app.overrides.CustomToDo"
 # }
-# Pricing Rule Apply On "Item Group and Brand": keeps both tables on save.
-# See pricing_rule_item_group_and_brand.py.
-override_doctype_class = {
-	"Pricing Rule": "itec_integrations.overrides.pricing_rule.ItecPricingRule",
-}
 
 # Document Events
 # ---------------
@@ -162,15 +152,11 @@ scheduler_events = {
 # Request Events
 # ----------------
 # before_request = ["itec_integrations.utils.before_request"]
-# Pricing Rule "Item Group and Brand" matching. v13 has no hook into how pricing
-# rules are looked up, so ERPNext's functions are reassigned per request / job.
-before_request = ["itec_integrations.pricing_rule_item_group_and_brand.apply"]
 # after_request = ["itec_integrations.utils.after_request"]
 
 # Job Events
 # ----------
 # before_job = ["itec_integrations.utils.before_job"]
-before_job = ["itec_integrations.pricing_rule_item_group_and_brand.apply"]
 # after_job = ["itec_integrations.utils.after_job"]
 
 # User Data Protection
