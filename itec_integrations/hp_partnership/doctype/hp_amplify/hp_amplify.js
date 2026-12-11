@@ -48,10 +48,7 @@ frappe.ui.form.on('HP Amplify', {
 						});
 						
 						// Open the file in a new window
-						window.open(frappe.urllib.get_full_url(
-							"/api/method/frappe.core.doctype.file.file.download_file?"
-							+ "file_url=" + encodeURIComponent(r.message)
-						));
+						window.open(frappe.urllib.get_full_url(r.message));
 					}
 				},
 				error: function(r) {

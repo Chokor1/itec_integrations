@@ -543,16 +543,9 @@ def generate_excel_report(data, from_date, to_date, reporter_id):
 	from_date_str = from_date.strftime('%Y%m%d')
 	to_date_str = to_date.strftime('%Y%m%d')
 	filename = f"R1_POS_INV_AMPLIFY_{reporter_id}_{from_date_str}_{to_date_str}.xlsx"
-	file_path = os.path.join(frappe.utils.get_site_path('private', 'files'), filename)
-	wb.save(file_path)
-	
-	# Create File document
-	file_doc = frappe.get_doc({
-		'doctype': 'File',
-		'file_name': filename,
-		'is_private': 1,
-		'file_url': f'/private/files/{filename}'
-	})
-	file_doc.insert(ignore_permissions=True)
-	
-	return file_doc.file_url
+	# Served once from the cache; nothing is saved to the site's files
+	from io import BytesIO
+	from itec_integrations.hp_partnership.export_downloads import deliver
+	buf = BytesIO()
+	wb.save(buf)
+	return deliver(filename, buf.getvalue())
